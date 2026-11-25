@@ -86,6 +86,12 @@
     host: ALL
     nopassword: false
 
+- name: Allow FreeIPA user in systemd-journald group
+  ansible.builtin.user:
+    name: "{{ freeipa_username }}"
+    groups: systemd-journald
+    append: true
+
 - name: Switch user to create home dir
   become: true
   ansible.builtin.command: su {{ freeipa_username }}
