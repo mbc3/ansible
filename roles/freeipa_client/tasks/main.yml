@@ -57,7 +57,7 @@
 - name: Bind to FreeIPA domain
   become: true
   ansible.builtin.expect:
-    command: ipa-client-install --mkhomedir
+    command: ipa-client-install --mkhomedir # --force-join
     timeout: 600
     responses:
       "Provide the domain name of your IPA server":
@@ -86,10 +86,10 @@
     host: ALL
     nopassword: false
 
-- name: Allow FreeIPA user in systemd-journald group
+- name: Allow FreeIPA user in systemd-journal group
   ansible.builtin.user:
     name: "{{ freeipa_username }}"
-    groups: systemd-journald
+    groups: systemd-journal
     append: true
 
 - name: Switch user to create home dir

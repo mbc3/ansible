@@ -23,12 +23,16 @@
     mode: "0777"
 
 - name: Add qbittorrent custom firewalld service
+  notify: Restart Firewalld
   ansible.builtin.copy:
     src: qbittorrent.xml
     dest: /etc/firewalld/services/qbittorrent.xml
     owner: root
     group: root
     mode: "0644"
+
+- name: Allow firewalld to see new service
+  ansible.builtin.meta: flush_handlers
 
 - name: Add qbittorrent firewalld service
   ansible.posix.firewalld:

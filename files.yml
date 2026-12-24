@@ -35,8 +35,8 @@
     - role: smb
       tags: server
 
-    - role: resilio_sync
-      tags: server
+    # - role: resilio_sync
+    #   tags: server
 
     - role: syncthing
       tags: server
