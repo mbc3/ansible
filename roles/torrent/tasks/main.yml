@@ -8,7 +8,7 @@
 
 - name: Check if torrent directory exists
   ansible.builtin.stat:
-      path: /srv/proto/torrents
+    path: /srv/proto/torrents
   register: torrent_dir_path
 
 - name: Create torrent directory
@@ -22,7 +22,7 @@
 
 - name: Check if torrent config directory exists
   ansible.builtin.stat:
-      path: "{{ torrent_config_directory }}"
+    path: "{{ torrent_config_directory }}"
   register: torrent_config_dir_path
 
 - name: Create torrent config directory
