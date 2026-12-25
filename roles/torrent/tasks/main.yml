@@ -6,7 +6,13 @@
     shell: /usr/bin/bash
     password: "{{ vault_files_torrent_password | password_hash('sha512', vault_password_salt) }}"
 
+- name: Check if torrent directory exists
+  ansible.builtin.stat:
+      path: /srv/proto/torrents
+  register: torrent_dir_path
+
 - name: Create torrent directory
+  when: not torrent_dir_path.stat.exists
   ansible.builtin.file:
     name: /srv/proto/torrents
     state: directory
@@ -14,7 +20,13 @@
     group: "{{ torrent_user }}"
     mode: "0777"
 
+- name: Check if torrent config directory exists
+  ansible.builtin.stat:
+      path: "{{ torrent_config_directory }}"
+  register: torrent_config_dir_path
+
 - name: Create torrent config directory
+  when: not torrent_config_dir_path.stat.exists
   ansible.builtin.file:
     name: "{{ torrent_config_directory }}"
     state: directory

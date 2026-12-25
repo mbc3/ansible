@@ -1,31 +1,60 @@
 ---
 - name: Provision CA
   ansible.builtin.import_playbook: ca.yml
+  tags: ca
+
 - name: Provision Proxy
   ansible.builtin.import_playbook: proxy.yml
+  tags: proxy
+
 - name: Provision Files
   ansible.builtin.import_playbook: files.yml
+  tags: files
+
 - name: Provision FreeIPA01
   ansible.builtin.import_playbook: freeipa01.yml
+  tags: freeipa01
+
 - name: Provision FreeIPA02
   ansible.builtin.import_playbook: freeipa02.yml
+  tags: freeipa02
+
 - name: Provision Graphs
   ansible.builtin.import_playbook: graphs.yml
+  tags: graphs
+
 - name: Provision Logs
   ansible.builtin.import_playbook: logs.yml
+  tags: logs
+
 - name: Provision Netboot
   ansible.builtin.import_playbook: netboot.yml
+  tags: netboot
+
 - name: Provision Authentik
   ansible.builtin.import_playbook: authentik.yml
+  tags: authentik
+
 - name: Provision OpenBao
   ansible.builtin.import_playbook: openbao.yml
+  tags: openbao
+
 - name: Provision DNS
   ansible.builtin.import_playbook: dns.yml
+  tags: dns
+
 - name: Provision Hosted
   ansible.builtin.import_playbook: hosted.yml
+  tags: hosted
+
 - name: Provision Forgejo
   ansible.builtin.import_playbook: forgejo.yml
+  tags: forgejo
+
 - name: Provision Runners
   ansible.builtin.import_playbook: runner.yml
+  tags: runner
+
 - name: Provision Authentik-LDAP
   ansible.builtin.import_playbook: authentik-ldap.yml
+  tags: authentik-ldap
